@@ -4,6 +4,34 @@ A successful build says little about how the firmware behaves on a specific boar
 
 It works with any device that logs over a serial port. The example targets an ESP32 over USB.
 
+## Results on the example
+
+![Timeline of two recorded runs: v0.3.0 reaches reset, MAC, ready, button, LED, and status; v0.3.1 boots 0.5 s slower and panics right after the button press](docs/timeline.svg)
+
+Both firmware builds boot and pass the build. Only the bench run shows that v0.3.1 boots half a second later and crashes as soon as the button is pressed. `bench-receipt compare` lists the same facts from the two receipts.
+
+| Step | v0.3.0 | v0.3.1 |
+| --- | --- | --- |
+| app ready | 1.204 s | 1.731 s (+0.527 s) |
+| button event | 6.850 s | 7.402 s |
+| LED follows | pass | fail: Guru Meditation Error |
+| status reply | pass | skipped |
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[Spec: expect, send,<br/>operator, forbid] --> R[Reset the board<br/>RTS pulse]
+    R --> Rd[Read serial lines<br/>with timestamps]
+    Rd --> M{Next step matches?<br/>forbidden text?}
+    M -- match --> N[record t + captures<br/>e.g. MAC, version]
+    N --> Rd
+    M -- panic or timeout --> F[fail, skip the rest]
+    G[git commit, dirty flag<br/>binary + config hashes] --> Rc
+    N & F --> Rc[(Receipt .json + .log<br/>id = hash of receipt)]
+    Rc --> C[compare old new:<br/>regressions, timing, captures]
+```
+
 ## Install
 
 Use Python 3.10 or newer.
@@ -83,6 +111,6 @@ BenchReceipt does not flash firmware. Flash with your usual tool (`idf.py flash`
 
 ## Contribute
 
-Run `python -m unittest discover -s tests -v`. On Linux and macOS the tests include a live run against a simulated device on a pseudo-terminal. Use `claude plugin validate .` to check the marketplace metadata.
+`python docs/make_charts.py` reruns the example and rebuilds the figure in `docs/`. Run `python -m unittest discover -s tests -v`. On Linux and macOS the tests include a live run against a simulated device on a pseudo-terminal. Use `claude plugin validate .` to check the marketplace metadata.
 
 MIT licensed.

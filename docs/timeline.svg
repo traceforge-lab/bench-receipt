@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="328" viewBox="0 0 760 328" role="img" aria-labelledby="t d">
+<title id="t">What the board did, second by second</title><desc id="d">v0.3.0 ✓: 0.013s reset, 0.981s MAC, 1.204s ready, 6.85s button, 6.861s LED, 6.99s status; v0.3.1 ✗: 0.013s reset, 0.981s MAC, 1.731s ready, 7.402s button, 7.403s panic</desc>
+
+<style>
+  .surface { fill: #ffffff; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; }
+  .axis { stroke: #c2c2c2; }
+  .s1 { fill: #257de0; stroke: #257de0; }
+  .s2 { fill: #f47230; stroke: #f47230; }
+  .good { fill: #0aac23; }
+  .bad { fill: #dc3c3d; }
+  .warn { fill: #fbb315; }
+  .muted { fill: #c2c2c2; }
+  .cell { fill: #f4f4f4; }
+  .ring { stroke: #ffffff; }
+  .on-fill { fill: #ffffff; }
+  .on-warn { fill: #0b0b0b; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .s1 { fill: #338ced; stroke: #338ced; }
+    .s2 { fill: #e76624; stroke: #e76624; }
+    .muted { fill: #474747; }
+    .cell { fill: #262626; }
+    .ring { stroke: #191919; }
+  }
+</style>
+<rect class="surface" width="760" height="328" rx="8"/>
+<text x="24.0" y="34.0" class="ink" font-size="17" text-anchor="start" font-weight="600">What the board did, second by second</text>
+<text x="24.0" y="56.0" class="ink2" font-size="13" text-anchor="start" font-weight="400">Recorded runs of two firmware builds. Both built fine; only the bench run shows the crash.</text>
+<line class="grid" x1="150.0" x2="150.0" y1="88" y2="262"/>
+<text x="150.0" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">0 s</text>
+<line class="grid" x1="221.2" x2="221.2" y1="88" y2="262"/>
+<text x="221.2" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">1 s</text>
+<line class="grid" x1="292.5" x2="292.5" y1="88" y2="262"/>
+<text x="292.5" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">2 s</text>
+<line class="grid" x1="363.8" x2="363.8" y1="88" y2="262"/>
+<text x="363.8" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">3 s</text>
+<line class="grid" x1="435.0" x2="435.0" y1="88" y2="262"/>
+<text x="435.0" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">4 s</text>
+<line class="grid" x1="506.2" x2="506.2" y1="88" y2="262"/>
+<text x="506.2" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">5 s</text>
+<line class="grid" x1="577.5" x2="577.5" y1="88" y2="262"/>
+<text x="577.5" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">6 s</text>
+<line class="grid" x1="648.8" x2="648.8" y1="88" y2="262"/>
+<text x="648.8" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">7 s</text>
+<line class="grid" x1="720.0" x2="720.0" y1="88" y2="262"/>
+<text x="720.0" y="280.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">8 s</text>
+<text x="136.0" y="122.0" class="ink" font-size="13" text-anchor="end" font-weight="600">v0.3.0 ✓</text>
+<line class="axis" x1="150" x2="648.0" y1="118" y2="118" stroke-width="2"/>
+<circle class="s1 ring" cx="150.9" cy="118" r="6" stroke-width="2"/>
+<text x="150.9" y="104.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">reset</text>
+<circle class="s1 ring" cx="219.9" cy="118" r="6" stroke-width="2"/>
+<text x="219.9" y="142.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">MAC</text>
+<circle class="s1 ring" cx="235.8" cy="118" r="6" stroke-width="2"/>
+<text x="235.8" y="104.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">ready</text>
+<circle class="s1 ring" cx="638.1" cy="118" r="6" stroke-width="2"/>
+<text x="638.1" y="104.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">button</text>
+<circle class="s1 ring" cx="638.8" cy="118" r="6" stroke-width="2"/>
+<text x="638.8" y="142.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">LED</text>
+<circle class="s1 ring" cx="648.0" cy="118" r="6" stroke-width="2"/>
+<text x="648.0" y="74.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">status</text>
+<text x="136.0" y="214.0" class="ink" font-size="13" text-anchor="end" font-weight="600">v0.3.1 ✗</text>
+<line class="axis" x1="150" x2="677.5" y1="210" y2="210" stroke-width="2"/>
+<circle class="s2 ring" cx="150.9" cy="210" r="6" stroke-width="2"/>
+<text x="150.9" y="196.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">reset</text>
+<circle class="s2 ring" cx="219.9" cy="210" r="6" stroke-width="2"/>
+<text x="219.9" y="234.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">MAC</text>
+<circle class="s2 ring" cx="273.3" cy="210" r="6" stroke-width="2"/>
+<text x="273.3" y="196.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">ready</text>
+<circle class="s2 ring" cx="677.4" cy="210" r="6" stroke-width="2"/>
+<text x="677.4" y="196.0" class="ink2" font-size="11" text-anchor="middle" font-weight="400">button</text>
+<path class="bad" d="M670.5,203 l14,14 m0,-14 l-14,14" stroke="#dc3c3d" stroke-width="3"/>
+<text x="677.5" y="234.0" class="bad" font-size="11" text-anchor="middle" font-weight="600">panic</text>
+<text x="24.0" y="314.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">Each receipt stores the firmware commit, binary and config hashes, board MAC, and the full timestamped log.</text>
+</svg>
