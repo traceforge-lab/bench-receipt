@@ -323,7 +323,18 @@ def compare(old_path, new_path):
     return {"old": old.get("id"), "new": new.get("id"), "regressions": regressions, "changes": changes}
 
 
+def utf8_stdout():
+    """JSON output keeps non-ASCII text; make sure a Windows console can print it."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower() != "utf-8":
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (ValueError, OSError):
+                pass
+
+
 def main(argv=None):
+    utf8_stdout()
     parser = argparse.ArgumentParser(prog="bench-receipt", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     run_parser = commands.add_parser("run", help="run a bench test and write a receipt")
