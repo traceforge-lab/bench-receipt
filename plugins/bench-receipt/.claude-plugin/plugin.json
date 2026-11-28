@@ -1,0 +1,9 @@
+{
+  "name": "bench-receipt",
+  "version": "0.1.0",
+  "description": "Tie a bench test on real hardware to the firmware revision, board, and configuration, with a timestamped serial log.",
+  "author": {"name": "TraceForge Lab"},
+  "repository": "https://github.com/traceforge-lab/bench-receipt",
+  "license": "MIT",
+  "keywords": ["firmware", "esp32", "serial", "hardware-in-the-loop", "embedded"]
+}

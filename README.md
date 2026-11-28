@@ -1,0 +1,88 @@
+# BenchReceipt
+
+A successful build says little about how the firmware behaves on a specific board. BenchReceipt runs a short bench test over the serial port, checks the board's output against the sequence you expect, and writes a receipt: the firmware commit and whether the tree was dirty, hashes of the binary and config, the board's identity (including the MAC read from its own boot log), every step with its timestamp, and the full timestamped serial log. Two receipts can be compared to see exactly what changed between revisions.
+
+It works with any device that logs over a serial port. The example targets an ESP32 over USB.
+
+## Install
+
+Use Python 3.10 or newer.
+
+```sh
+git clone https://github.com/traceforge-lab/bench-receipt.git
+cd bench-receipt
+python -m pip install .
+```
+
+In Claude Code:
+
+```text
+/plugin marketplace add traceforge-lab/bench-receipt
+/plugin install bench-receipt@traceforge-bench-receipt
+/reload-plugins
+```
+
+## Example
+
+`examples/esp32-button` checks the boot, a press of the BOOT button, the LED response, and a `status` console command. Flash your firmware, then:
+
+```sh
+bench-receipt run examples/esp32-button/boot-and-button.json --port /dev/ttyUSB0
+```
+
+Without hardware, replay the recorded logs:
+
+```sh
+cd examples/esp32-button
+bench-receipt run boot-and-button.json --replay good.log    # pass
+bench-receipt run boot-and-button.json --replay panic.log   # fail: Guru Meditation Error after the button press
+bench-receipt compare receipts/<good>.json receipts/<panic>.json
+```
+
+```text
+regressions: led follows, status reply
+app started: 1.204 s → 1.731 s (+0.527), app_version 0.3.0 → 0.3.1
+```
+
+## Spec
+
+```json
+{
+  "name": "boot-and-button",
+  "board": {"id": "bench-esp32-a", "model": "ESP32-DevKitC V4"},
+  "serial": {"baud": 115200, "reset": "rts"},
+  "firmware": {"repo": ".", "binary": "build/app.bin", "config": "sdkconfig"},
+  "forbid": ["Guru Meditation Error", "Brownout detector"],
+  "steps": [
+    {"name": "power-on reset", "expect": "rst:0x1 \\(POWERON_RESET\\)", "timeout": 5},
+    {"name": "chip identity", "expect": "MAC: (?P<mac>[0-9a-f:]{17})"},
+    {"name": "press button", "operator": "Press the BOOT button once."},
+    {"name": "button event", "expect": "button: pressed", "timeout": 30},
+    {"name": "led follows", "expect": "led: on", "within": 0.5},
+    {"name": "status command", "send": "status\n"},
+    {"name": "status reply", "expect": "status: state=(?P<state>\\w+)"}
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `board` | Free-form identity. Named captures `mac`, `chip`, `chip_id`, `serial`, or `revision` are added to it. |
+| `serial` | `port` (or `--port`, or `BENCH_RECEIPT_PORT`), `baud`, and `reset`: `rts` pulses RTS (EN on ESP32 dev boards) before listening, `none` listens as is. Any pyserial URL works, such as `rfc2217://host:port`. |
+| `firmware` | `repo` (git checkout; `--firmware` overrides), `binary` and `config` paths inside it to hash, and an optional `version`. |
+| `forbid` | Patterns that fail the run as soon as they appear on any line. |
+| `timeout` | Default seconds an `expect` step waits (10). |
+| `settle` | Seconds to keep listening after the last step, so late crashes are caught. |
+| steps | `expect` (regex; `timeout`, `within` for a latency limit from the start of the step, named groups become `facts`), `send` (text written to the port), `operator` (instruction printed to stderr; the run continues), `wait` (seconds of listening). |
+
+Each run writes `<time>-<test>-<id>.json` and `.log` to `--out` (default `receipts/`). The ID is a hash of the receipt, and the receipt also stores hashes of the spec and of the log. Set `BENCH_RECEIPT_OPERATOR` to record who ran the test.
+
+`run` returns 0 when every step passes, 1 when a step fails, and 2 when the spec, port, or firmware files cannot be used. `compare` returns 1 when a step that passed in the old receipt does not pass in the new one.
+
+BenchReceipt does not flash firmware. Flash with your usual tool (`idf.py flash`, `pio run -t upload`, `esptool.py`) and then run the test, so the receipt records what was actually on the board.
+
+## Contribute
+
+Run `python -m unittest discover -s tests -v`. On Linux and macOS the tests include a live run against a simulated device on a pseudo-terminal. Use `claude plugin validate .` to check the marketplace metadata.
+
+MIT licensed.

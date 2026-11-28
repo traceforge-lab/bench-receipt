@@ -1,0 +1,6 @@
+[    0.012] ets Jun  8 2016 00:22:57
+[    0.013] rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+[    0.981] I (312) system: MAC: 24:6f:28:a1:b2:c3
+[    1.731] I (1062) app: ready v0.3.1
+[    7.402] I (6733) button: pressed gpio=0
+[    7.403] Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.

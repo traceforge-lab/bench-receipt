@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceforge-bench-receipt"
+version = "0.1.0"
+description = "Tie a bench test on real hardware to the firmware revision, board, and configuration, with a timestamped serial log."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["pyserial>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/traceforge-lab/bench-receipt"
+
+[project.scripts]
+bench-receipt = "bench_receipt:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["bench_receipt"]

@@ -1,0 +1,8 @@
+[    0.012] ets Jun  8 2016 00:22:57
+[    0.013] rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+[    0.412] I (31) boot: ESP-IDF v5.3 2nd stage bootloader
+[    0.981] I (312) system: MAC: 24:6f:28:a1:b2:c3
+[    1.204] I (535) app: ready v0.3.0
+[    6.850] I (6181) button: pressed gpio=0
+[    6.861] I (6192) led: on
+[    6.990] status: state=idle presses=1

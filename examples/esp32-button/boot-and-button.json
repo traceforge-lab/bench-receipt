@@ -1,0 +1,19 @@
+{
+  "name": "boot-and-button",
+  "board": {"id": "bench-esp32-a", "model": "ESP32-DevKitC V4"},
+  "serial": {"baud": 115200, "reset": "rts"},
+  "firmware": {"repo": ".", "config": "sdkconfig.defaults", "version": "0.3.0"},
+  "timeout": 10,
+  "forbid": ["Guru Meditation Error", "abort\\(\\) was called", "Brownout detector"],
+  "steps": [
+    {"name": "power-on reset", "expect": "rst:0x1 \\(POWERON_RESET\\)", "timeout": 5},
+    {"name": "chip identity", "expect": "MAC: (?P<mac>[0-9a-f]{2}(?::[0-9a-f]{2}){5})"},
+    {"name": "app started", "expect": "app: ready v(?P<app_version>[\\d.]+)", "within": 3},
+    {"name": "press button", "operator": "Press the BOOT button (GPIO0) once within 30 seconds."},
+    {"name": "button event", "expect": "button: pressed gpio=0", "timeout": 30},
+    {"name": "led follows", "expect": "led: on", "within": 0.5},
+    {"name": "status command", "send": "status\n"},
+    {"name": "status reply", "expect": "status: state=(?P<state>\\w+) presses=1"}
+  ],
+  "settle": 1
+}

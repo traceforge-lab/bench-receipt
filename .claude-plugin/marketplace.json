@@ -1,0 +1,13 @@
+{
+  "name": "traceforge-bench-receipt",
+  "owner": {
+    "name": "TraceForge Lab"
+  },
+  "description": "Tie a bench test on real hardware to the firmware revision, board, and configuration, with a timestamped serial log.",
+  "plugins": [
+    {
+      "name": "bench-receipt",
+      "source": "./plugins/bench-receipt"
+    }
+  ]
+}
